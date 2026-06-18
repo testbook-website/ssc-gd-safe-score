@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>SSC GD Qualification Predictor 2026</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+background:linear-gradient(135deg,#0f172a,#2563eb);
+}
+
+.predictor{
+width:100%;
+max-width:900px;
+
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.2);
+
+border-radius:25px;
+
+box-shadow:
+0 20px 60px rgba(0,0,0,.25);
+
+overflow:hidden;
+}
+
+.header{
+padding:40px;
+
+background:
+linear-gradient(
+135deg,
+rgba(255,255,255,.15),
+rgba(255,255,255,.05)
+);
+
+text-align:center;
+}
+
+.header h1{
+font-size:34px;
+font-weight:700;
+color:white;
+}
+
+.header p{
+color:rgba(255,255,255,.85);
+margin-top:8px;
+};
+}
+
+.header h1{
+font-size:30px;
+font-weight:700;
+margin-bottom:10px;
+}
+
+.header p{
+opacity:.9;
+}
+
+.content{
+padding:30px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+margin-bottom:15px;
+}
+
+input,
+select{
+width:100%;
+padding:14px;
+border:1px solid #d9e3ef;
+border-radius:10px;
+font-size:15px;
+}
+
+input:focus,
+select:focus{
+outline:none;
+border-color:#0077ff;
+}
+
+button{
+width:100%;
+padding:16px;
+background:#0077ff;
+border:none;
+color:#fff;
+font-size:16px;
+font-weight:600;
+border-radius:12px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#005ce6;
+}
+
+button:disabled{
+opacity:.6;
+cursor:not-allowed;
+}
+
+.result{
+
+margin-top:25px;
+
+border-radius:20px;
+
+padding:30px;
+
+animation:fadeUp .5s ease;
+
+color:white;
+}
+
+.result h2{
+font-size:30px;
+margin-bottom:10px;
+}
+
+.result p{
+margin-bottom:10px;
+}
+
+.dark-green{
+background:#006400;
+}
+
+.green{
+background:#28a745;
+}
+
+.orange{
+background:#ff9800;
+}
+
+.red{
+background:#dc3545;
+}
+
+.loader{
+display:none;
+margin-top:15px;
+text-align:center;
+font-size:14px;
+color:#666;
+}
+
+.success{
+display:none;
+margin-top:15px;
+padding:12px;
+background:#e8fff0;
+border:1px solid #28a745;
+border-radius:8px;
+color:#1d7f36;
+text-align:center;
+}
+
+.error-box{
+display:none;
+margin-top:15px;
+padding:12px;
+background:#ffeef0;
+border:1px solid #dc3545;
+border-radius:8px;
+color:#a30d24;
+text-align:center;
+}
+
+@media(max-width:768px){
+
+.grid{
+grid-template-columns:1fr;
+}
+
+.header h1{
+font-size:24px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="predictor">
+
+<div class="header">
+<h1>SSC GD Qualification Predictor 2026</h1>
+<p>Based on Expected Cut-Off Analysis</p>
+</div>
+
+<div class="content">
+
+<div class="grid">
+<input type="text" id="roll" placeholder="Roll Number">
+<input type="text" id="name" placeholder="Full Name">
+</div>
+
+<div class="grid">
+<input type="text" id="mobile" placeholder="Mobile Number">
+<input type="number" id="marks" placeholder="Marks Obtained">
+</div>
+
+<div class="grid">
+
+<select id="state">
+<option value="">Select State</option>
+
+<option>Rajasthan</option>
+<option>Haryana</option>
+<option>Uttar Pradesh</option>
+<option>Madhya Pradesh</option>
+<option>Himachal Pradesh</option>
+<option>Bihar</option>
+<option>Delhi</option>
+<option>Chandigarh</option>
+<option>Jharkhand</option>
+<option>Uttarakhand</option>
+<option>Maharashtra</option>
+<option>Dadar And Nagar Haveli</option>
+<option>Andaman And Nicobar Islands</option>
+<option>West Bengal</option>
+<option>Andhra Pradesh</option>
+<option>Chhattisgarh</option>
+<option>Karnataka</option>
+<option>Odisha</option>
+<option>Puducherry</option>
+<option>Tamil Nadu</option>
+<option>Punjab</option>
+<option>Gujarat</option>
+<option>Telangana</option>
+<option>Jammu And Kashmir</option>
+<option>Goa</option>
+<option>Manipur</option>
+<option>Kerala</option>
+<option>Tripura</option>
+<option>Assam</option>
+<option>Meghalaya</option>
+<option>Arunachal Pradesh</option>
+<option>Ladakh</option>
+<option>Mizoram</option>
+<option>Nagaland</option>
+<option>Sikkim</option>
+</select>
+
+<select id="category">
+<option value="">Select Category</option>
+<option>General</option>
+<option>OBC</option>
+<option>EWS</option>
+<option>SC</option>
+<option>ST</option>
+</select>
+
+</div>
+
+<button id="submitBtn" onclick="predict()">
+Check Qualification Chances
+</button>
+
+<div class="loader" id="loader">
+Saving Data...
+</div>
+
+<div class="success" id="success">
+Data Saved Successfully ✓
+</div>
+
+<div class="error-box" id="errorBox"></div>
+
+<div id="result" class="result">
+<h2 id="chance"></h2>
+
+<p>
+Expected Cutoff:
+<b id="cutoff"></b>
+</p>
+
+<p>
+Difference:
+<b id="difference"></b>
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/*
+Replace these with your actual
+state-wise expected cutoffs
+*/
+
+const cutoffData = {
+
+"Rajasthan":{
+"General":136.1,"OBC":134.8,"EWS":131.6,"SC":128.6,"ST":129.0
+},
+
+"Haryana":{
+"General":134.8,"OBC":131.7,"EWS":132.7,"SC":127.7,"ST":null
+},
+
+"Uttar Pradesh":{
+"General":134.4,"OBC":132.6,"EWS":132.1,"SC":128.2,"ST":123.5
+},
+
+"Madhya Pradesh":{
+"General":131.3,"OBC":129.7,"EWS":127.4,"SC":124.2,"ST":113.0
+},
+
+"Himachal Pradesh":{
+"General":128.7,"OBC":124.4,"EWS":125.8,"SC":123.3,"ST":124.8
+},
+
+"Bihar":{
+"General":127.9,"OBC":125.4,"EWS":124.5,"SC":112.9,"ST":123.6
+},
+
+"Delhi":{
+"General":127.8,"OBC":124.0,"EWS":120.2,"SC":124.6,"ST":119.3
+},
+
+"Chandigarh":{
+"General":124.5,"OBC":122.5,"EWS":117.1,"SC":114.1,"ST":null
+},
+
+"Jharkhand":{
+"General":123.7,"OBC":122.4,"EWS":119.2,"SC":109.4,"ST":109.7
+},
+
+"Uttarakhand":{
+"General":123.1,"OBC":118.6,"EWS":120.1,"SC":114.5,"ST":120.5
+},
+
+"Maharashtra":{
+"General":112.4,"OBC":107.4,"EWS":105.9,"SC":104.3,"ST":99.7
+},
+
+"Dadar And Nagar Haveli":{
+"General":112.2,"OBC":null,"EWS":null,"SC":null,"ST":48.2
+},
+
+"Andaman And Nicobar Islands":{
+"General":108.1,"OBC":105.2,"EWS":null,"SC":null,"ST":null
+},
+
+"West Bengal":{
+"General":105.3,"OBC":97.7,"EWS":84.9,"SC":97.1,"ST":96.3
+},
+
+"Andhra Pradesh":{
+"General":103.8,"OBC":99.4,"EWS":85.6,"SC":83.3,"ST":83.3
+},
+
+"Chhattisgarh":{
+"General":101.9,"OBC":99.5,"EWS":73.6,"SC":90.6,"ST":88.4
+},
+
+"Karnataka":{
+"General":99.0,"OBC":94.4,"EWS":93.4,"SC":91.8,"ST":95.0
+},
+
+"Odisha":{
+"General":98.6,"OBC":94.3,"EWS":85.1,"SC":77.5,"ST":80.2
+},
+
+"Puducherry":{
+"General":94.9,"OBC":90.5,"EWS":0.0,"SC":64.1,"ST":null
+},
+
+"Tamil Nadu":{
+"General":94.9,"OBC":91.9,"EWS":53.6,"SC":84.7,"ST":83.8
+},
+
+"Punjab":{
+"General":94.4,"OBC":83.9,"EWS":73.5,"SC":85.0,"ST":null
+},
+
+"Gujarat":{
+"General":94.3,"OBC":87.0,"EWS":83.3,"SC":87.6,"ST":79.2
+},
+
+"Telangana":{
+"General":91.3,"OBC":84.1,"EWS":62.9,"SC":70.2,"ST":89.2
+},
+
+"Jammu And Kashmir":{
+"General":88.6,"OBC":57.9,"EWS":67.7,"SC":83.7,"ST":81.8
+},
+
+"Goa":{
+"General":79.8,"OBC":73.9,"EWS":73.9,"SC":null,"ST":44.1
+},
+
+"Manipur":{
+"General":77.1,"OBC":70.3,"EWS":0.0,"SC":68.5,"ST":64.1
+},
+
+"Kerala":{
+"General":75.7,"OBC":66.6,"EWS":0.0,"SC":44.9,"ST":67.0
+},
+
+"Tripura":{
+"General":72.4,"OBC":69.1,"EWS":0.0,"SC":60.2,"ST":58.0
+},
+
+"Assam":{
+"General":69.8,"OBC":57.5,"EWS":48.1,"SC":60.8,"ST":60.0
+},
+
+"Meghalaya":{
+"General":35.1,"OBC":0.0,"EWS":0.0,"SC":0.0,"ST":20.5
+},
+
+"Arunachal Pradesh":{
+"General":0.0,"OBC":null,"EWS":0.0,"SC":0.0,"ST":0.0
+},
+
+"Ladakh":{
+"General":0.0,"OBC":0.0,"EWS":0.0,"SC":0.0,"ST":0.0
+},
+
+"Mizoram":{
+"General":0.0,"OBC":0.0,"EWS":0.0,"SC":null,"ST":0.0
+},
+
+"Nagaland":{
+"General":0.0,"OBC":0.0,"EWS":0.0,"SC":0.0,"ST":0.0
+},
+
+"Sikkim":{
+"General":0.0,"OBC":0.0,"EWS":0.0,"SC":0.0,"ST":0.0
+}
+
+};
+
+const SHEET_URL =
+"https://script.google.com/macros/s/AKfycby1EgwwxzcUDOz2NqhVn_oGJ0JWY2uiicg0aE3DtEuuBT80KFVKQJx7qnNS98DKAnH0MQ/exec";
+
+async function predict(){
+
+const roll=document.getElementById("roll").value;
+const name=document.getElementById("name").value;
+const mobile=document.getElementById("mobile").value;
+const state=document.getElementById("state").value;
+const category=document.getElementById("category").value;
+const marks=parseFloat(document.getElementById("marks").value);
+
+const errorBox=document.getElementById("errorBox");
+const success=document.getElementById("success");
+errorBox.style.display='none';
+success.style.display='none';
+
+if(!roll || !name || !mobile || !state || !category || !marks){
+
+alert("Please fill all fields");
+
+return;
+}
+
+if(!cutoffData[state]){
+
+alert("Add cutoff data for this state");
+
+return;
+}
+
+const cutoff=cutoffData[state][category];
+
+const diff=(marks-cutoff).toFixed(2);
+
+let chance='';
+let className='';
+
+if(diff >= 8){
+
+chance='VERY HIGH';
+className='dark-green';
+
+}
+else if(diff >= 3){
+
+chance='HIGH';
+className='green';
+
+}
+else if(diff >= -3){
+
+chance='MODERATE';
+className='orange';
+
+}
+else{
+
+chance='LOW';
+className='red';
+
+}
+
+const result=document.getElementById("result");
+
+result.style.display='block';
+result.className='result '+className;
+
+document.getElementById("chance").innerText=
+chance+" CHANCES";
+
+document.getElementById("cutoff").innerText=cutoff;
+
+document.getElementById("difference").innerText=
+diff+" Marks";
+
+const submitBtn=document.getElementById("submitBtn");
+submitBtn.disabled=true;
+document.getElementById("loader").style.display='block';
+
+try{
+
+const response = await fetch(SHEET_URL,{
+
+method:"POST",
+
+headers:{
+"Content-Type":"text/plain;charset=utf-8"
+},
+
+body:JSON.stringify({
+
+roll:roll,
+name:name,
+mobile:mobile,
+state:state,
+category:category,
+marks:marks,
+cutoff:cutoff,
+diff:diff,
+chance:chance
+
+})
+
+});
+
+const data = await response.json();
+
+if(data.result === "success"){
+success.style.display='block';
+} else {
+throw new Error(data.message || "Unknown error from script");
+}
+
+}
+catch(error){
+
+console.log(error);
+errorBox.innerText = "Could not save data: " + error.message;
+errorBox.style.display = 'block';
+
+}
+finally{
+
+document.getElementById("loader").style.display='none';
+submitBtn.disabled=false;
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
